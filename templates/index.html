@@ -1,0 +1,19 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Study Notes Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/" aria-label="Study Notes Generator home"><span class="brand-icon">✦</span> Study Notes <span>Generator</span></a><button id="theme-toggle" class="theme-button" type="button" aria-label="Switch color theme">☾ <span>Dark mode</span></button></header>
+  <main>
+    <section class="intro"><span class="eyebrow">YOUR STUDY COMPANION</span><h1>Turn reading into <em>ready.</em></h1><p>Paste your study material and turn it into clear notes, key ideas, and a quick quiz in seconds.</p></section>
+    <section class="editor card" aria-labelledby="input-title"><div class="section-heading"><div><span class="step">01 / YOUR MATERIAL</span><h2 id="input-title">What are you studying?</h2></div><label class="upload" for="file-input">↑ &nbsp;Upload .txt</label><input id="file-input" type="file" accept=".txt,text/plain" hidden></div><label class="sr-only" for="study-text">Study material</label><textarea id="study-text" placeholder="Paste your notes, textbook excerpt, or article here..." spellcheck="true"></textarea><div class="editor-footer"><span id="word-count">0 words · 50 words minimum</span><button id="generate" class="primary" type="button"><span class="button-label">Generate notes <span aria-hidden="true">→</span></span><span class="spinner" hidden></span></button></div><p id="error" class="error" role="alert" hidden></p></section>
+    <section id="results" class="results" hidden aria-live="polite"><div class="results-heading"><div><span class="step">02 / YOUR NOTES</span><h2>Ready to review.</h2><p>Your material, made easier to study.</p></div><div class="actions"><button id="copy" type="button">⧉ &nbsp;Copy notes</button><button id="download" type="button">↓ &nbsp;Download .txt</button></div></div><div class="result-grid"><article class="card result-card summary-card"><span class="card-label">THE BIG PICTURE</span><h3>Summary</h3><p id="summary"></p></article><article class="card result-card"><span class="card-label">WHAT TO REMEMBER</span><h3>Key points</h3><ul id="key-points"></ul></article><article class="card result-card"><span class="card-label">THE ESSENTIALS</span><h3>Keywords</h3><div id="keywords" class="keywords"></div></article><article class="card result-card quiz-card"><span class="card-label">TEST YOURSELF</span><h3>Quick quiz</h3><p class="hint">Fill in the blanks, then reveal the answers.</p><ol id="questions"></ol></article></div></section>
+  </main><footer>MADE FOR CURIOUS MINDS <span>✦</span> HAPPY STUDYING</footer>
+</body>
+</html>
