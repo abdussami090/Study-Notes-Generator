@@ -1,4 +1,4 @@
-﻿.venv/
+.venv/
 venv/
 __pycache__/
 *.py[cod]
@@ -16,3 +16,12 @@ htmlcov/
 *~
 .DS_Store
 Thumbs.db
+
+# Local browser captures and editor metadata
+.browser-capture/
+.vscode/
+.idea/
+# Local packaging artifacts
+build/
+dist/
+*.egg-info/
